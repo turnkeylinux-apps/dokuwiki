@@ -22,7 +22,7 @@ chown -R www-data:www-data /var/www/dokuwiki/conf
 a2dissite 000-default
 a2enmod headers
 a2ensite dokuwiki
-a2enmod rewrite ssl
+a2enmod rewrite
 
 # start apache
 service apache2 start
