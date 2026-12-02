@@ -1,10 +1,12 @@
 #!/bin/bash -ex
 
-dl() {
-    [ "$FAB_HTTP_PROXY" ] && PROXY="--proxy $FAB_HTTP_PROXY"
-    cd $2; curl -L -f -O $PROXY $1; cd -
-}
+URL="https://github.com/dokuwiki/dokuwiki/releases/download/release-2026-07-14c/dokuwiki-2026-07-14c.tgz"
+ARCHIVE=/usr/local/src/dokuwiki-stable.tgz
+SHA256=7e9b4dcb5ecb91a57f71b9b77dcec7bcf929959881464796611349ed1d183176
 
-URL="https://download.dokuwiki.org/src/dokuwiki/dokuwiki-stable.tgz"
-
-dl $URL /usr/local/src
+proxy=()
+if [ -n "${FAB_HTTP_PROXY:-}" ]; then
+    proxy=(--proxy "$FAB_HTTP_PROXY")
+fi
+curl -L -f "${proxy[@]}" -o "$ARCHIVE" "$URL"
+printf '%s  %s\n' "$SHA256" "$ARCHIVE" | sha256sum -c -

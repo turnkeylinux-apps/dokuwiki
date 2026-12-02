@@ -11,6 +11,7 @@ WIKINAME="TurnkeyLinux+DokuWiki"
 
 # unpack
 tar -zxf $SRC/dokuwiki-stable.tgz -C $(dirname $WEBROOT)
+rm "$SRC/dokuwiki-stable.tgz"
 mv $(dirname $WEBROOT)/dokuwiki-* $WEBROOT
 chown -R root:root $WEBROOT
 
