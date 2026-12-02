@@ -1,5 +1,6 @@
 turnkey-dokuwiki-19.1 (1) turnkey; urgency=medium
 
+  * Enable Apache TLS during setup so DokuWiki can finish installing.
   * Refresh only security repositories when installing first-boot
     security updates.
 
